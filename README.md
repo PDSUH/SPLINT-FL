@@ -1,2 +1,5 @@
 # SPLINT-FL
 SPLINT: Training-Free Federated Repair of Pruned Models Under Shrinking Budgets
+
+We contribute SPLINT, a training-free federated repair system restoring pruned models without gradients or raw data
+sharing. Clients retaining the dense model run unlabeled forward passes to gather additive activation sums capturing cross-channel distortion. Affected devices keep serving via a fast initial fix while the server sequentially folds closed-form corrections into the pruned weights, preserving inference cost before FL resumes. Across CNNs and transformers for vision, audio, and wearable sensing, SPLINT recovers a median 97% of lost accuracy across eleven settings without advance planning, beating label-free baselines and supervised fine-tuning. Repair holds across pruning criteria, non-IID splits, and heterogeneous deployments using periodic refreshes, needing only 16 client samples or public images. On edge hardware, ten Raspberry Pi 4 clients match one FL round in 93 s versus 1,129 s while retaining 12%–24% lower CPU latency, and first-minute Jetson Orin Nano accuracy rises from 20% to 63% (53% with BatchNorm)
